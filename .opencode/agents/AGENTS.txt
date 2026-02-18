@@ -1,0 +1,19 @@
+Project agents are defined as markdown files in this folder.
+The filename is the agent name.
+
+Available agents:
+- router
+- explorer
+- frontend
+- backend-api
+- data-ml
+- qa-impact
+- client-challenger
+- sport-science-reviewer
+- methodology-skeptic
+
+Notes:
+- All agents read `SOUL.md` first.
+- All agents must redirect to a better agent when not the best fit.
+- Use `router` first when unsure.
+- `scripts/route-agent.sh "<request>"` runs router then launches the selected agent.

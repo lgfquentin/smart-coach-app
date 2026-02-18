@@ -1,0 +1,332 @@
+[
+  {
+    "id": "recup_active_45",
+    "name": "Récupération Active 45'",
+    "sport": "cycling",
+    "type": "active_recovery",
+    "duration_min": 45,
+    "tss": 30,
+    "if": 0.63,
+    "description": "45 min très souple @ 60-65% FTP"
+  },
+  {
+    "id": "endurance_60",
+    "name": "Endurance Fondamentale 1h",
+    "sport": "cycling",
+    "type": "endurance",
+    "duration_min": 60,
+    "tss": 45,
+    "if": 0.67,
+    "description": "1h en Zone 2 stable"
+  },
+  {
+    "id": "endurance_90",
+    "name": "Endurance Fondamentale 1h30",
+    "sport": "cycling",
+    "type": "endurance",
+    "duration_min": 90,
+    "tss": 70,
+    "if": 0.68,
+    "description": "1h30 en Zone 2 stable"
+  },
+  {
+    "id": "tempo_2x20",
+    "name": "Tempo 2x20'",
+    "sport": "cycling",
+    "type": "tempo",
+    "duration_min": 75,
+    "tss": 85,
+    "if": 0.82,
+    "description": "2x20min @ 76-90% FTP, recup 5min"
+  },
+  {
+    "id": "sst_2x20",
+    "name": "Sweet Spot 2x20'",
+    "sport": "cycling",
+    "type": "threshold",
+    "duration_min": 90,
+    "tss": 100,
+    "if": 0.88,
+    "description": "2x20min @ 88-94% FTP (SST), recup 5min"
+  },
+  {
+    "id": "seuil_4x8",
+    "name": "Seuil 4x8'",
+    "sport": "cycling",
+    "type": "threshold",
+    "duration_min": 75,
+    "tss": 110,
+    "if": 0.92,
+    "description": "4x8min @ 100-105% FTP, recup 4min"
+  },
+  {
+    "id": "vo2_5x3",
+    "name": "VO2 Max 5x3'",
+    "sport": "cycling",
+    "type": "vo2max",
+    "duration_min": 60,
+    "tss": 90,
+    "if": 0.95,
+    "description": "5x3min @ 110-120% FTP, recup 3min"
+  },
+  {
+    "id": "anaerobic_30_30",
+    "name": "30/30 Anaérobie",
+    "sport": "cycling",
+    "type": "anaerobic",
+    "duration_min": 60,
+    "tss": 85,
+    "if": 0.92,
+    "description": "3 séries de 10x(30s @ 130% / 30s recup)"
+  },
+  {
+    "id": "bike_protect_45",
+    "name": "Protect Bike 45' Z1-Z2",
+    "sport": "cycling",
+    "type": "active_recovery",
+    "duration_min": 45,
+    "tss": 28,
+    "if": 0.58,
+    "description": "45 min facile sans intervalles, cadence souple"
+  },
+  {
+    "id": "bike_protect_30",
+    "name": "Protect Bike 30' Z1",
+    "sport": "cycling",
+    "type": "active_recovery",
+    "duration_min": 30,
+    "tss": 18,
+    "if": 0.52,
+    "description": "30 min très facile si douleur élevée"
+  },
+  {
+    "id": "mobility_01",
+    "name": "Mobility Flow Hips 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Hanches et chevilles, amplitude douce"
+  },
+  {
+    "id": "mobility_02",
+    "name": "Stretch Quads-Calves 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Quadriceps, mollets, ischios"
+  },
+  {
+    "id": "mobility_03",
+    "name": "Spine Reset 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Mobilité colonne + respiration"
+  },
+  {
+    "id": "mobility_04",
+    "name": "Ankle-Knee Care 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Cheville-genou, contrôle et stabilité"
+  },
+  {
+    "id": "mobility_05",
+    "name": "Glute Activation 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Activation fessiers et gainage léger"
+  },
+  {
+    "id": "mobility_06",
+    "name": "Posterior Chain 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Chaîne postérieure et bas du dos"
+  },
+  {
+    "id": "mobility_07",
+    "name": "Hip Flexor Release 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Ouverture psoas et quadriceps"
+  },
+  {
+    "id": "mobility_08",
+    "name": "Breathing & Recovery 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Respiration diaphragmatique et relâchement"
+  },
+  {
+    "id": "mobility_09",
+    "name": "Core Stability 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Stabilité tronc sans impact"
+  },
+  {
+    "id": "mobility_10",
+    "name": "Full Body Stretch 20'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 20,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Routine complète de mobilité douce"
+  },
+  {
+    "id": "mobility_11",
+    "name": "Desk Reset 15'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 15,
+    "tss": 0,
+    "if": 0.28,
+    "description": "Déverrouillage dos/hanche rapide après journée assise"
+  },
+  {
+    "id": "mobility_12",
+    "name": "Thoracic Rotation + Breathing 25'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 25,
+    "tss": 0,
+    "if": 0.3,
+    "description": "Mobilité thoracique, cage, respiration contrôlée"
+  },
+  {
+    "id": "mobility_13",
+    "name": "Hamstring-Glute Control 30'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 30,
+    "tss": 2,
+    "if": 0.32,
+    "description": "Chaîne postérieure, contrôle moteur, sans impact"
+  },
+  {
+    "id": "mobility_14",
+    "name": "Protect Mobility Circuit 35'",
+    "sport": "mobility",
+    "type": "mobility",
+    "duration_min": 35,
+    "tss": 4,
+    "if": 0.35,
+    "description": "Routine protect genou/cheville avec gainage doux"
+  },
+  {
+    "id": "bike_protect_20",
+    "name": "Protect Bike 20' Flush",
+    "sport": "cycling",
+    "type": "active_recovery",
+    "duration_min": 20,
+    "tss": 12,
+    "if": 0.5,
+    "description": "20 min de remise en route, couple bas, cadence fluide"
+  },
+  {
+    "id": "bike_protect_60",
+    "name": "Protect Bike 60' Aerobic",
+    "sport": "cycling",
+    "type": "active_recovery",
+    "duration_min": 60,
+    "tss": 35,
+    "if": 0.62,
+    "description": "60 min Z1-Z2 stable sans pics d'intensité"
+  },
+  {
+    "id": "run_protect_walk_35",
+    "name": "Run Protect Walk-Jog 35'",
+    "sport": "running",
+    "type": "active_recovery",
+    "duration_min": 35,
+    "tss": 18,
+    "if": 0.5,
+    "description": "Alternance marche-course facile pour limiter l'impact"
+  },
+  {
+    "id": "run_protect_walk_50",
+    "name": "Run Protect Easy 50'",
+    "sport": "running",
+    "type": "active_recovery",
+    "duration_min": 50,
+    "tss": 24,
+    "if": 0.58,
+    "description": "Endurance très souple avec foulée courte et relâchée"
+  },
+  {
+    "id": "run_recovery_40",
+    "name": "Footing Récup 40'",
+    "sport": "running",
+    "type": "active_recovery",
+    "duration_min": 40,
+    "tss": 25,
+    "if": 0.62,
+    "description": "40 min facile en aisance respiratoire"
+  },
+  {
+    "id": "run_endurance_60",
+    "name": "Endurance 60'",
+    "sport": "running",
+    "type": "endurance",
+    "duration_min": 60,
+    "tss": 45,
+    "if": 0.70,
+    "description": "Sortie endurance fondamentale, cadence stable"
+  },
+  {
+    "id": "run_tempo_3x10",
+    "name": "Tempo 3x10'",
+    "sport": "running",
+    "type": "tempo",
+    "duration_min": 65,
+    "tss": 70,
+    "if": 0.83,
+    "description": "3x10min allure tempo, recup 3min"
+  },
+  {
+    "id": "run_threshold_4x6",
+    "name": "Seuil 4x6'",
+    "sport": "running",
+    "type": "threshold",
+    "duration_min": 60,
+    "tss": 90,
+    "if": 0.90,
+    "description": "4x6min au seuil, recup 2min"
+  },
+  {
+    "id": "run_vo2_6x3",
+    "name": "VO2 6x3'",
+    "sport": "running",
+    "type": "vo2max",
+    "duration_min": 55,
+    "tss": 105,
+    "if": 0.95,
+    "description": "6x3min intensif, recup 2min"
+  }
+]

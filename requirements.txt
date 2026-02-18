@@ -1,5 +1,24 @@
-streamlit
-google-generativeai
-stravalib
-python-dotenv
+fitdecode
 pandas
+numpy
+scipy
+xgboost
+pygad
+psycopg[binary]
+python-dotenv
+openmeteo_requests
+requests_cache
+retry_requests
+# Web framework
+fastapi
+uvicorn[standard]
+python-multipart
+# ML dependencies (used in imputation, evaluation, prescriptors)
+scikit-learn
+matplotlib
+# Auth
+httpx
+python-jose[cryptography]
+# Testing
+pytest
+pytest-asyncio
