@@ -13,7 +13,7 @@ Available agents:
 - methodology-skeptic
 
 Notes:
-- All agents read `SOUL.md` first.
+- All agents read `SOUL.md` and `INSTRUCTIONS_PEDAGOGIQUES.md` first.
 - All agents must redirect to a better agent when not the best fit.
 - Use `router` first when unsure.
 - `scripts/route-agent.sh "<request>"` runs router then launches the selected agent.

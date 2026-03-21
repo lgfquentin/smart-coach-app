@@ -1,5 +1,5 @@
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Calendar, UploadCloud, Activity, LogOut } from 'lucide-react';
+import { LayoutDashboard, Calendar, UploadCloud, Activity, LogOut, BarChart3 } from 'lucide-react';
 import { useAuth } from '../context/useAuth';
 import { useLanguage } from '../context/useLanguage';
 
@@ -10,6 +10,7 @@ export default function DashboardLayout({ children }) {
   
   const navItems = [
     { path: '/', label: t('nav.overview', 'Overview'), icon: LayoutDashboard },
+    { path: '/running-stats', label: t('nav.sportStats', 'Sport Stats'), icon: BarChart3 },
     { path: '/planning', label: t('nav.planning', 'Smart Planning'), icon: Calendar },
     { path: '/upload', label: t('nav.upload', 'Activity Lab'), icon: UploadCloud },
   ];
@@ -17,12 +18,15 @@ export default function DashboardLayout({ children }) {
   return (
     <div className="layout">
       <aside className="sidebar">
-        <div style={{ marginBottom: '2rem', display: 'flex', alignItems: 'center', gap: '10px' }}>
-          <Activity color="var(--accent-primary)" size={28} />
-          <h2 className="text-gradient" style={{ margin: 0 }}>SmartCoach</h2>
+        <div className="brand-block">
+          <Activity color="var(--accent-primary)" size={24} />
+          <div>
+            <h2 className="text-gradient" style={{ margin: 0 }}>SmartCoach</h2>
+            <p className="brand-subtitle">Adaptive coaching engine</p>
+          </div>
         </div>
-        
-        <nav>
+
+        <nav className="sidebar-nav">
           {navItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
@@ -32,7 +36,7 @@ export default function DashboardLayout({ children }) {
                 to={item.path} 
                 className={`sidebar-link ${isActive ? 'active' : ''}`}
               >
-                <Icon size={20} />
+                <Icon size={18} />
                 <span>{item.label}</span>
               </Link>
             );
@@ -59,23 +63,14 @@ export default function DashboardLayout({ children }) {
           </div>
         </div>
 
-        {/* User section at bottom of sidebar */}
-        <div style={{ marginTop: 'auto', paddingTop: '2rem', borderTop: '1px solid var(--border)' }}>
-          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-            <span style={{ color: 'var(--text-secondary)', fontSize: '0.85rem' }}>
+        <div className="sidebar-footer">
+          <div className="sidebar-user-row">
+            <span className="sidebar-user-name">
               {user?.name || 'Athlete'}
             </span>
             <button
               onClick={logout}
-              style={{
-                background: 'none',
-                border: 'none',
-                color: 'var(--text-secondary)',
-                cursor: 'pointer',
-                padding: '4px',
-                display: 'flex',
-                alignItems: 'center',
-              }}
+              className="icon-button"
               title={t('nav.logout', 'Logout')}
             >
               <LogOut size={16} />

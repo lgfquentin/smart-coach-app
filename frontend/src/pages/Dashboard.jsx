@@ -60,10 +60,10 @@ export default function Dashboard() {
 
     return (
         <div>
-            <header className="dashboard-header">
+            <header className="dashboard-header page-header">
                 <div>
                     <h1 className="text-gradient">{t('dashboard.title', 'Dashboard')}</h1>
-                    <p style={{ color: 'var(--text-secondary)' }}>{t('dashboard.subtitle', 'Welcome back')}, {user?.name || 'Athlete'}.</p>
+                    <p className="page-subtitle">{t('dashboard.subtitle', 'Welcome back')}, {user?.name || 'Athlete'}.</p>
                 </div>
                 <div className="dashboard-pill">
                     <Sparkles size={15} />

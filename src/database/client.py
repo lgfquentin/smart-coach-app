@@ -236,6 +236,60 @@ class DatabaseClient:
         with self.get_connection() as conn:
             return conn.execute("SELECT * FROM users WHERE id = %s", (user_id,)).fetchone()
 
+    def get_user_strava_tokens(self, user_id: str) -> dict:
+        with self.get_connection() as conn:
+            row = conn.execute("SELECT metadata FROM users WHERE id = %s", (user_id,)).fetchone()
+        if not row:
+            return {}
+
+        metadata = row.get('metadata') if hasattr(row, 'get') else None
+        if not isinstance(metadata, dict):
+            return {}
+
+        tokens = metadata.get('strava_tokens')
+        if not isinstance(tokens, dict):
+            return {}
+
+        return {
+            'access_token': tokens.get('access_token'),
+            'refresh_token': tokens.get('refresh_token'),
+            'expires_at': tokens.get('expires_at'),
+            'scope': tokens.get('scope'),
+            'updated_at': tokens.get('updated_at'),
+        }
+
+    def set_user_strava_tokens(
+        self,
+        user_id: str,
+        access_token: Optional[str],
+        refresh_token: Optional[str],
+        expires_at: Optional[int] = None,
+        scope: Optional[str] = None,
+    ):
+        with self.get_connection() as conn:
+            row = conn.execute("SELECT metadata FROM users WHERE id = %s", (user_id,)).fetchone()
+            metadata = row.get('metadata') if row and hasattr(row, 'get') else None
+            if not isinstance(metadata, dict):
+                metadata = {}
+
+            strava_tokens = metadata.get('strava_tokens') if isinstance(metadata.get('strava_tokens'), dict) else {}
+            if access_token is not None:
+                strava_tokens['access_token'] = access_token
+            if refresh_token is not None:
+                strava_tokens['refresh_token'] = refresh_token
+            if expires_at is not None:
+                strava_tokens['expires_at'] = int(expires_at)
+            if scope is not None:
+                strava_tokens['scope'] = scope
+            strava_tokens['updated_at'] = datetime.utcnow().isoformat()
+
+            metadata['strava_tokens'] = strava_tokens
+
+            conn.execute(
+                "UPDATE users SET metadata = %s WHERE id = %s",
+                (json.dumps(metadata), user_id),
+            )
+
     def create_user(self, name, email, ftp, hr_max, hr_rest, weight_kg):
         query = """
         INSERT INTO users (name, email, ftp, hr_max, hr_rest, weight_kg)
@@ -493,7 +547,11 @@ class DatabaseClient:
                 (user_id, idempotency_key),
             ).fetchone()
             if row:
-                status = row.get('status')
+                try:
+                    row_map = dict(row)
+                    status = row_map.get('status')
+                except Exception:
+                    status = row[0] if len(row) > 0 else None
                 if status == 'processed':
                     return 'duplicate_processed'
                 return 'duplicate_processing'

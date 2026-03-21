@@ -447,10 +447,10 @@ export default function Planning() {
 
     return (
         <div>
-            <header className="planning-header">
+            <header className="planning-header page-header">
                 <div>
                     <h1 className="text-gradient">{t('planning.title', 'Training Planner')}</h1>
-                    <p style={{ color: 'var(--text-secondary)' }}>{t('planning.subtitle', 'Clear rules, one-click generation, and explainable daily decisions.')}</p>
+                    <p className="page-subtitle">{t('planning.subtitle', 'Clear rules, one-click generation, and explainable daily decisions.')}</p>
                 </div>
                 <button className="btn btn-primary planning-generate-btn" onClick={handleGenerate} disabled={loading}>
                     <Play size={18} style={{ marginRight: 8 }} />

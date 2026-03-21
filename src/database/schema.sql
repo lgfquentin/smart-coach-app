@@ -40,7 +40,7 @@ CREATE TABLE IF NOT EXISTS activities (
 );
 
 -- Index pour requêter rapidement l'historique d'un user
-CREATE INDEX idx_activities_user_date ON activities(user_id, start_time DESC);
+CREATE INDEX IF NOT EXISTS idx_activities_user_date ON activities(user_id, start_time DESC);
 
 
 -- 3. Activity Streams (1Hz Data) -> HYPERTABLE

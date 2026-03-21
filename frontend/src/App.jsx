@@ -5,6 +5,7 @@ import DashboardLayout from './layouts/DashboardLayout';
 import DashboardPage from './pages/Dashboard';
 import PlanningPage from './pages/Planning';
 import UploadPage from './pages/Upload';
+import RunningStatsPage from './pages/RunningStats';
 import LoginPage from './pages/Login';
 import AuthCallback from './pages/AuthCallback';
 import { LanguageProvider } from './context/LanguageContext';
@@ -31,7 +32,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
-      <Route path="/auth/callback" element={<AuthCallback />} />
+      <Route path="/oauth/strava/callback" element={<AuthCallback />} />
       <Route
         path="/*"
         element={
@@ -41,6 +42,7 @@ function AppRoutes() {
                 <Route path="/" element={<DashboardPage />} />
                 <Route path="/planning" element={<PlanningPage />} />
                 <Route path="/upload" element={<UploadPage />} />
+                <Route path="/running-stats" element={<RunningStatsPage />} />
               </Routes>
             </DashboardLayout>
           </ProtectedRoute>

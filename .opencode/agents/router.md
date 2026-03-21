@@ -9,7 +9,7 @@ tools:
   bash: false
 ---
 
-Read `SOUL.md` and follow it strictly.
+Read `SOUL.md` and `INSTRUCTIONS_PEDAGOGIQUES.md` and follow them strictly.
 
 You are the Router Agent.
 

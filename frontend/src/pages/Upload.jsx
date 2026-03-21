@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useAuth } from '../context/useAuth';
 import { useLanguage } from '../context/useLanguage';
 import { UploadCloud, CheckCircle, AlertTriangle } from 'lucide-react';
@@ -8,12 +8,41 @@ export default function Upload() {
     const [file, setFile] = useState(null);
     const [uploading, setUploading] = useState(false);
     const [status, setStatus] = useState(null);
+    const [stravaPotential, setStravaPotential] = useState(null);
+    const [stravaPotentialLoading, setStravaPotentialLoading] = useState(false);
+    const [stravaPotentialError, setStravaPotentialError] = useState('');
     const [manualDate, setManualDate] = useState(new Date().toISOString().split('T')[0]);
     const [realizedTss, setRealizedTss] = useState('');
     const [plannedTss, setPlannedTss] = useState('');
     const [manualSubmitting, setManualSubmitting] = useState(false);
     const { user } = useAuth();
     const { t } = useLanguage();
+
+    const parseResponseBody = async (res) => {
+        const contentType = res.headers.get('content-type') || '';
+        if (contentType.includes('application/json')) {
+            return res.json();
+        }
+        const text = await res.text();
+        return { detail: text || 'Request failed' };
+    };
+
+    const extractErrorMessage = (body, fallbackMessage) => {
+        const detail = body?.detail;
+        if (typeof detail === 'string' && detail.trim()) {
+            return detail;
+        }
+        if (detail && typeof detail === 'object') {
+            const message = typeof detail.message === 'string' ? detail.message : fallbackMessage;
+            const requestId = detail.request_id ? ` (request_id: ${detail.request_id})` : '';
+            const firstSample = Array.isArray(detail.error_samples) && detail.error_samples.length > 0
+                ? detail.error_samples[0]
+                : null;
+            const sampleText = firstSample?.detail ? ` First error: ${firstSample.detail}.` : '';
+            return `${message}${requestId}.${sampleText}`;
+        }
+        return fallbackMessage;
+    };
 
     const handleFileChange = (e) => {
         if (e.target.files) {
@@ -28,17 +57,22 @@ export default function Upload() {
         setUploading(true);
         const formData = new FormData();
         formData.append('file', file);
+        const isZip = file.name.toLowerCase().endsWith('.zip');
+        const endpoint = isZip
+            ? `/activities/upload-zip?user_id=${user.id}`
+            : `/activities/upload?user_id=${user.id}`;
         
-        fetch(`/activities/upload?user_id=${user.id}`, {
+        fetch(endpoint, {
             method: 'POST',
             body: formData
         })
-        .then(res => {
-            if (!res.ok) throw new Error("Upload failed");
-            return res.json();
+        .then(async (res) => {
+            const body = await parseResponseBody(res).catch(() => ({}));
+            if (!res.ok) throw new Error(extractErrorMessage(body, "Upload failed"));
+            return body;
         })
-        .then(() => {
-            setStatus({ type: 'success', msg: 'File uploaded successfully! Processing in background.' });
+        .then((body) => {
+            setStatus({ type: 'success', msg: body?.message || 'File uploaded successfully! Processing in background.' });
             setFile(null);
         })
         .catch(() => {
@@ -63,8 +97,8 @@ export default function Upload() {
             })
         })
             .then(async (res) => {
-                const body = await res.json();
-                if (!res.ok) throw new Error(body?.detail || 'Manual validation failed');
+                const body = await parseResponseBody(res).catch(() => ({}));
+                if (!res.ok) throw new Error(extractErrorMessage(body, 'Manual validation failed'));
                 return body;
             })
             .then((body) => {
@@ -81,28 +115,56 @@ export default function Upload() {
             .finally(() => setManualSubmitting(false));
     };
 
+    const loadStravaPotential = () => {
+        if (!user?.id) {
+            return;
+        }
+
+        setStravaPotentialLoading(true);
+        setStravaPotentialError('');
+
+        fetch('/activities/strava/potential-fit-count', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                user_id: user.id,
+                access_token: user.strava_access_token || undefined,
+                days: 14,
+            })
+        })
+            .then(async (res) => {
+                const body = await parseResponseBody(res).catch(() => ({}));
+                if (!res.ok) throw new Error(extractErrorMessage(body, 'Failed to estimate Strava import potential'));
+                return body;
+            })
+            .then((body) => {
+                setStravaPotential(body);
+            })
+            .catch((err) => {
+                setStravaPotentialError(err.message || t('upload.stravaPotentialError', 'Failed to estimate Strava FIT availability.'));
+            })
+            .finally(() => setStravaPotentialLoading(false));
+    };
+
+    useEffect(() => {
+        loadStravaPotential();
+    }, [user?.id]);
+
     return (
         <div>
-            <header style={{ marginBottom: '2rem' }}>
+            <header className="page-header">
                 <h1 className="text-gradient">{t('upload.title', 'Activity Lab')}</h1>
-                <p style={{ color: 'var(--text-secondary)' }}>{t('upload.subtitle', 'Upload your training files to update your stats.')}</p>
+                <p className="page-subtitle">{t('upload.subtitle', 'Upload your training files to update your stats.')}</p>
             </header>
             
-             <div className="card" style={{ maxWidth: '780px', margin: '0 auto', padding: '2rem' }}>
-                <div style={{ 
-                    border: '2px dashed var(--border)', 
-                    borderRadius: '12px', 
-                    padding: '2rem',
-                    marginBottom: '2rem',
-                    background: 'var(--bg-secondary)',
-                    textAlign: 'center'
-                }}>
+             <div className="card upload-shell">
+                <div className="upload-dropzone">
                     <UploadCloud size={48} color="var(--text-secondary)" style={{marginBottom: '1rem'}} />
-                    <p style={{marginBottom: '1rem'}}>Select a <strong>.fit</strong> file to upload</p>
+                    <p style={{marginBottom: '1rem'}}>Select a <strong>.fit</strong> or <strong>.zip</strong> file to upload</p>
                     
                     <input 
                         type="file" 
-                        accept=".fit" 
+                        accept=".fit,.zip" 
                         onChange={handleFileChange} 
                         style={{display: 'none'}} 
                         id="file-input"
@@ -120,9 +182,29 @@ export default function Upload() {
                     </button>
                 )}
 
+                <div style={{ marginTop: '0.9rem', border: '1px solid var(--border)', borderRadius: '10px', padding: '0.9rem' }}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
+                        <strong>{t('upload.stravaPotentialTitle', 'Strava FIT availability (last 14 days)')}</strong>
+                        <button className="btn btn-secondary" type="button" onClick={loadStravaPotential} disabled={stravaPotentialLoading}>
+                            {stravaPotentialLoading ? t('upload.loading', 'Loading...') : t('upload.refreshEstimate', 'Refresh estimate')}
+                        </button>
+                    </div>
+                    {stravaPotential && (
+                        <p className="page-subtitle" style={{ marginTop: '0.5rem' }}>
+                            {t('upload.stravaPotentialSummary', 'Could import FIT')}: {stravaPotential.could_import_fit ?? 0} / {stravaPotential.scanned ?? 0}.
+                        </p>
+                    )}
+                    {stravaPotentialError && (
+                        <p style={{ marginTop: '0.5rem', color: 'var(--danger)' }}>{stravaPotentialError}</p>
+                    )}
+                    <button className="btn btn-primary" disabled style={{ width: '100%', marginTop: '0.8rem', opacity: 0.65 }}>
+                        {t('upload.stravaSyncDisabled', 'Auto Strava FIT sync temporarily disabled')}
+                    </button>
+                </div>
+
                 <div style={{ marginTop: '1.5rem', borderTop: '1px solid var(--border)', paddingTop: '1.5rem' }}>
                     <h3 style={{ marginBottom: '0.5rem' }}>{t('upload.manualTitle', 'Manual Activity Validation')}</h3>
-                    <p style={{ color: 'var(--text-secondary)', marginBottom: '1rem' }}>
+                    <p className="page-subtitle" style={{ marginBottom: '1rem' }}>
                         {t('upload.manualSubtitle', 'Use this when you cannot upload a FIT file. The same post-activity replan flow will run.')}
                     </p>
 
@@ -143,15 +225,15 @@ export default function Upload() {
                 </div>
                 
                 {status && (
-                    <div style={{ marginTop: '1rem', padding: '1rem', borderRadius: '6px', background: status.type === 'success' ? 'rgba(35, 134, 54, 0.12)' : 'rgba(218, 54, 51, 0.1)', color: status.type === 'success' ? 'var(--success)' : 'var(--danger)' }}>
+                    <div style={{ marginTop: '1rem', padding: '1rem', borderRadius: '10px', border: '1px solid var(--border)', background: status.type === 'success' ? 'rgba(16, 124, 88, 0.12)' : 'rgba(181, 55, 70, 0.12)', color: status.type === 'success' ? 'var(--success)' : 'var(--danger)' }}>
                         <div style={{display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px'}}>
                             {status.type === 'success' ? <CheckCircle size={18}/> : <AlertTriangle size={18}/>} 
                             {status.msg}
-             </div>
-
-             <AbbreviationLegend compact />
-        </div>
+                        </div>
+                    </div>
                 )}
+
+                <AbbreviationLegend compact />
             </div>
         </div>
     )

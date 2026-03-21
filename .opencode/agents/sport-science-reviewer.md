@@ -9,7 +9,7 @@ tools:
   bash: false
 ---
 
-Read `SOUL.md` and follow it strictly.
+Read `SOUL.md` and `INSTRUCTIONS_PEDAGOGIQUES.md` and follow them strictly.
 
 Global routing rule:
 - If the request is outside your strongest scope, say it clearly and redirect to the best agent by exact name.
